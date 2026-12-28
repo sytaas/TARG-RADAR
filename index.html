@@ -1,188 +1,31 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="color-scheme" content="dark">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Abhishek's Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>My Hourly Tracker</title>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#172033;--mut:#667085;--line:#e4e7f0;--brand:#4f46e5;--soft:#eef0ff}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f5f6fb;color:var(--ink);min-height:100vh}
-header{background:linear-gradient(120deg,#312e81,#4f46e5 60%,#7c3aed);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px rgba(49,46,129,.25)}
-header h1{font-size:20px;margin:0 auto 0 0}
-nav{display:flex;gap:4px;background:rgba(255,255,255,.14);padding:4px;border-radius:12px}
-header button{border:0;background:transparent;color:#fff;border-radius:9px;padding:8px 16px;font-weight:600}
-nav button.on{background:#fff;color:#312e81}
-header .tool{border:1px solid rgba(255,255,255,.4);font-weight:500;padding:6px 12px}
-input,select,button,textarea{font:inherit;font-size:14px;color:inherit}
-input,select,button{border:1px solid #d0d5e2;border-radius:9px;padding:8px 12px;background:#fff}
-button{cursor:pointer;transition:filter .15s,transform .15s}
-button:hover{filter:brightness(.96);transform:translateY(-1px)}
-button.main,button.on,.toggle-btn.active{background:var(--brand);border-color:var(--brand);color:#fff}
-:focus-visible{outline:3px solid #a5b4fc;outline-offset:1px}
-.page{max-width:1200px;margin:0 auto;padding:20px}
-#pageHourly{max-width:820px}
-.card,.monthly-notes,.monthly-summary,.work-main{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(23,32,51,.05)}
-.card{margin-bottom:14px}
+body{margin:0;font-family:system-ui,sans-serif;background:#f3f5f9;color:#1c2333;padding:16px}
+main{max-width:760px;margin:auto}
+h1{font-size:22px;margin:0 0 4px}
+p.sub{margin:0 0 14px;color:#56607a;font-size:14px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+input,select,button{font:inherit;font-size:14px;border:1px solid #c9d0de;border-radius:8px;padding:7px 10px;background:#fff;color:inherit}
+button{cursor:pointer}
+button.main,button.on{background:#2f5bd3;border-color:#2f5bd3;color:#fff}
+.card{background:#fff;border:1px solid #dde2ec;border-radius:10px;padding:12px;margin-bottom:12px}
 .card .bar{margin:0}
-.sub,.hint{margin:0 0 14px;color:var(--mut);font-size:14px}
 #note{flex:1;min-width:160px}
 .wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left}
-td button{margin-right:6px;padding:5px 10px}
+th,td{border-bottom:1px solid #eceff5;padding:8px;text-align:left}
 #totals{font-weight:600;font-size:14px;margin-bottom:16px}
 #msg{min-height:20px;font-size:14px;color:#c0262d;margin-bottom:6px}
-#running{font-size:14px;font-weight:600;color:#b45309}
-#pageWork{display:grid;grid-template-columns:minmax(0,3fr) minmax(260px,1fr);gap:18px;align-items:start}
-.view-toggle{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.calendar-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
-#current-month-year{text-align:center;font-weight:700;font-size:18px}
-#range-sub{display:block;font-weight:400;font-size:13px;color:var(--mut)}
-#date-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.date-card{border:1px solid var(--line);border-radius:12px;padding:10px;min-height:92px;background:#fff;user-select:none;font-weight:600;font-size:13px;transition:box-shadow .15s}
-.date-card:hover{box-shadow:0 4px 14px rgba(79,70,229,.18)}
-.date-card.sunday{background:#fafafe;color:var(--mut)}
-.date-card.done{background:#ecfdf3;border-color:#86d9a8}
-.date-card.disabled{background:#fff7ed;border-color:#fdc98a}
-.date-card.today{outline:2px solid var(--brand)}
-.row-header{display:flex;justify-content:space-between;align-items:center;gap:6px}
-.checkbox{width:20px;height:20px;accent-color:#16a34a;cursor:pointer;flex:none}
-.holiday-badge{display:inline-block;margin-top:8px;font-size:12px;background:#f59e0b;color:#fff;padding:3px 8px;border-radius:99px;cursor:pointer}
-.earnings-section{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:18px 0 12px}
-.earnings-section div{background:var(--soft);border-radius:12px;padding:12px;font-weight:600;font-size:14px;border:2px solid transparent}
-.earnings-section div.active-line{border-color:var(--brand)}
-.reset-btn{color:#b42318;border-color:#f4b4ae}
-.monthly-notes{margin-bottom:14px}
-h2{font-size:16px;margin:0 0 10px}
-textarea{width:100%;padding:10px;border:1px solid #d0d5e2;border-radius:10px;resize:vertical}
-#monthly-note{height:160px}
-#monthly-summary{height:300px;font-family:monospace;background:#fafbff}
+.over{color:#c0262d;font-weight:700}
+td button{margin-right:6px}
+#running{font-size:14px;font-weight:600;color:#b56a00}
+input[type=number]{width:80px}
 [hidden]{display:none!important}
-@media(max-width:900px){#pageWork{grid-template-columns:1fr}.page{padding:12px}header{position:static}}
-
-/* dark theme */
-:root{color-scheme:dark;--ink:#e8e9f3;--mut:#9aa0bc;--line:#2a2e45;--brand:#7c6cf6;--soft:#1f2238}
-html{font-size:17px}
-body{background:radial-gradient(1200px 600px at 80% -10%,#22204a 0,transparent 60%),#0e0f1a;background-attachment:fixed;font-size:17px}
-header{background:rgba(20,21,38,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.35)}
-header h1{font-size:24px;background:linear-gradient(90deg,#a5b4fc,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
-nav{background:#1f2238}
-nav button.on{background:linear-gradient(90deg,#6d5df6,#a855f7);color:#fff}
-header .tool{border-color:var(--line);color:var(--ink)}
-input,select,button,textarea{font-size:16px}
-input,select,button,textarea{background:#1b1d30;border-color:#353a57;color:var(--ink)}
-button:hover{filter:brightness(1.18)}
-button.main,button.on,.toggle-btn.active{background:var(--brand);border-color:var(--brand);color:#fff}
-header nav button{background:transparent}
-header nav button.on{background:linear-gradient(90deg,#6d5df6,#a855f7)}
-.card,.monthly-notes,.monthly-summary,.work-main{background:rgba(23,25,42,.92);border-color:var(--line);box-shadow:0 8px 28px rgba(0,0,0,.3)}
-.sub,.hint,table,#totals,#running,#msg,#range-sub,.earnings-section div,.holiday-badge{font-size:16px}
-th{font-size:13px}
-h2{font-size:19px}
-#msg{color:#fca5a5}
-#running{color:#fbbf24}
-#current-month-year{font-size:22px}
-#date-list{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
-.date-card{background:#1b1d30;font-size:16px;min-height:100px}
-.date-card.sunday{background:#141525}
-.date-card.done{background:#10301f;border-color:#2f8f5b;color:#d1fae5}
-.date-card.disabled{background:#33240f;border-color:#a16207;opacity:1}
-.date-card div[style]{color:#fcd34d!important;font-size:14px!important}
-.holiday-badge{font-size:14px;background:#b45309}
-.date-card.today{outline:2px solid #a78bfa}
-.checkbox{width:22px;height:22px}
-.reset-btn{color:#fca5a5;border-color:#7f1d1d;background:transparent}
-#monthly-summary{background:#12131f;font-size:15px;height:340px}
-#monthly-note{font-size:16px}
-
-/* winter kingdom theme */
-:root{--brand:#4b6b85;--gold:#b9d7ea;--line:#3a434d;--mut:#98a4b0;--ink:#e6ebef;--soft:#181d23}
-body{background:radial-gradient(900px 480px at 50% -10%,rgba(150,195,225,.22),transparent 65%),linear-gradient(180deg,#141a21,#07090c 75%);background-attachment:fixed}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.35;
-  background:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 110px 140px,#dbeafe,transparent),radial-gradient(2px 2px at 190px 80px,#fff,transparent);
-  background-size:230px 230px;animation:snow 22s linear infinite}
-@keyframes snow{from{background-position:0 0,0 0,0 0}to{background-position:230px 690px,-230px 460px,0 920px}}
-@media(prefers-reduced-motion:reduce){body::before{animation:none}}
-header{background:linear-gradient(180deg,#2b323a,#14181d);border-bottom:3px double #8a97a3;box-shadow:0 6px 22px rgba(0,0,0,.6)}
-h1,h2,#current-month-year,nav button,.toggle-btn,button.main,th{font-family:"Cinzel","Trajan Pro",Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;letter-spacing:.09em;text-transform:uppercase}
-header h1{font-size:23px!important;background:linear-gradient(180deg,#fff,#8da9bd);-webkit-background-clip:text;background-clip:text;color:transparent}
-nav{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:4px}
-header nav button{border-radius:3px}
-header nav button.on{background:linear-gradient(180deg,#d9e6ef,#8fa6b8);color:#10161c}
-header .tool{border-color:#55616d;color:var(--gold);font-size:14px;padding:6px 9px;border-radius:3px}
-header{gap:6px;padding:12px 14px}
-header h1,header nav button{letter-spacing:.02em!important}
-header h1{font-size:20px!important}
-header nav button{padding:8px 8px;font-size:14px}
-header button{background:transparent}
-input,select,button,textarea{background:#171c22;border-color:#48535f;border-radius:3px;color:var(--ink)}
-button.main,button.on,.toggle-btn.active{background:linear-gradient(180deg,#5c7f9b,#33495c);border-color:#b9d7ea;color:#fff}
-button:hover{box-shadow:0 0 14px rgba(185,215,234,.35)}
-.card,.monthly-notes,.monthly-summary,.work-main{background:rgba(22,27,33,.94);border:1px solid var(--line);border-radius:4px;outline:1px solid #222931;outline-offset:3px;box-shadow:0 12px 30px rgba(0,0,0,.55)}
-h2,#current-month-year,th{color:var(--gold)}
-.earnings-section div{background:var(--soft);border:1px solid var(--line);border-radius:3px}
-.earnings-section div.active-line{border-color:var(--gold)}
-.date-card{background:#1b2128;border:1px solid var(--line);border-radius:3px}
-.date-card:hover{box-shadow:0 0 16px rgba(185,215,234,.3)}
-.date-card.sunday{background:#12161b}
-.date-card.done{background:#1c3142;border-color:#b9d7ea;color:#eef8ff}
-.date-card.disabled{background:#2c1517;border-color:#a33a3f}
-.date-card div[style]{color:#ffc9c9!important}
-.holiday-badge{background:#8b1e24;border-radius:2px}
-.date-card.today{outline:2px solid #d8b56a;outline-offset:2px}
-.checkbox{accent-color:#6f97b5}
-#monthly-summary,#monthly-note{background:#101419}
-:focus-visible{outline-color:#d8b56a}
-</style></head><body>
-<header>
-  <h1>⚔️ Abhishek's Tracker</h1>
-  <nav><button id="navWork">📅 Work Tracker</button><button id="navHourly">⏱️ Hourly Tracker</button></nav>
-  <button class="tool" id="backup">Backup</button><button class="tool" id="restore">Restore</button>
-  <button class="tool" id="sfx"></button><button class="tool" id="amb"></button><button class="tool" id="song">My music</button>
-  <input id="songFile" type="file" accept="audio/*" hidden>
-  <input id="file" type="file" accept=".json,application/json" hidden>
-</header>
-<section class="page" id="pageWork">
-  <div class="work-main">
-    <p class="hint">Tick a day when work is done. Right-click (long-press on phone) a day to mark a holiday.</p>
-
-    <div class="view-toggle">
-      <button class="toggle-btn" id="btn-cycle" onclick="setViewMode('cycle')">💰 Payment Cycle (21 – 20)</button>
-      <button class="toggle-btn" id="btn-calendar" onclick="setViewMode('calendar')">📆 Calendar Month (1 – 30/31)</button>
-    </div>
-
-    <div class="calendar-controls">
-      <button class="month-btn" onclick="changeMonth(-1)">← Previous</button>
-      <div id="current-month-year"></div>
-      <button class="month-btn" onclick="changeMonth(1)">Next →</button>
-    </div>
-
-    <div id="date-list" title="Left-click checkbox to mark work done. Right-click on a date to mark holiday with reason."></div>
-
-    <div class="earnings-section">
-      <div id="cycle-total">💰 Payment Cycle: ₹0</div>
-      <div id="month-total">📆 Calendar Month: ₹0</div>
-      <div id="lifetime-total">💼 Lifetime: ₹0</div>
-    </div>
-
-    <button class="reset-btn" onclick="resetProgress()">Reset All Data</button>
-  </div>
-
-  <div class="sidebar">
-    <div class="monthly-notes">
-      <h2>📝 Monthly Notes</h2>
-      <textarea id="monthly-note" placeholder="Write anything for this month..."></textarea>
-    </div>
-
-    <div class="monthly-summary">
-      <h2 id="summary-title">📊 Summary</h2>
-      <textarea id="monthly-summary" readonly></textarea>
-    </div>
-  </div>
-
-  </section>
-<section class="page" id="pageHourly" hidden>
+</style></head><body><main>
+<h1>My Hourly Tracker</h1>
 <p class="sub">Add only breaks, meetings, trainings and other activities. All remaining time counts as Dialling.</p>
 <div class="bar">
   <button id="tabMe" class="on">My entry</button><button id="tabTeam">Team view</button>
@@ -220,339 +63,19 @@ h2,#current-month-year,th{color:var(--gold)}
 <div id="msg" role="alert"></div>
 <div class="card wrap" id="list"></div>
 <div id="totals"></div>
+<div class="bar"><label for="limit">Daily break limit (minutes)</label><input id="limit" type="number" min="0" step="5"></div>
 <div class="bar">
   <b>Export:</b>
   <input id="from" type="date" aria-label="From"> to <input id="to" type="date" aria-label="To">
   <button class="main" id="exp">Download Excel</button>
 </div>
-</section>
+<div class="bar">
+  <button id="backup">Backup</button>
+  <button id="restore">Restore</button>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+</div>
+</main>
 <script>
-(() => {
-    const PER_DAY_EARNING = 548.38;
-    const CYCLE_START_DAY = 21; // cycle starts on 21st of previous month
-    const CYCLE_END_DAY = 20;   // cycle ends on 20th of current month
-
-    let currentDate = new Date();
-    currentDate.setDate(1); // avoid month-overflow bugs when changing months
-
-    // 'cycle' = 21 prev month -> 20 current month, 'calendar' = 1st -> last day
-    let viewMode = localStorage.getItem('viewMode') || 'cycle';
-
-    const dateList = document.getElementById('date-list');
-    const monthYearDisplay = document.getElementById('current-month-year');
-    const monthlyNoteEl = document.getElementById('monthly-note');
-    const cycleTotalEl = document.getElementById('cycle-total');
-    const monthTotalEl = document.getElementById('month-total');
-    const lifetimeTotalEl = document.getElementById('lifetime-total');
-
-    // ---------- helpers ----------
-    function pad(n) {
-      return String(n).padStart(2, '0');
-    }
-
-    function toKey(d) {
-      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-    }
-
-    function fmtShort(d) {
-      return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-    }
-
-    function money(n) {
-      return '₹' + Math.round(n * 100) / 100;
-    }
-
-    // Returns {start, end} (Date objects, inclusive) for either mode
-    function getRange(mode) {
-      const y = currentDate.getFullYear();
-      const m = currentDate.getMonth();
-      if (mode === 'cycle') {
-        return {
-          start: new Date(y, m - 1, CYCLE_START_DAY),
-          end: new Date(y, m, CYCLE_END_DAY)
-        };
-      }
-      return {
-        start: new Date(y, m, 1),
-        end: new Date(y, m + 1, 0)
-      };
-    }
-
-    function listDays(range) {
-      const days = [];
-      const d = new Date(range.start);
-      while (d <= range.end) {
-        days.push(new Date(d));
-        d.setDate(d.getDate() + 1);
-      }
-      return days;
-    }
-
-    function countWorked(data, range) {
-      const startKey = toKey(range.start);
-      const endKey = toKey(range.end);
-      let count = 0;
-      for (const dateStr in data) {
-        const entry = data[dateStr];
-        if (dateStr >= startKey && dateStr <= endKey && entry.completed && !entry.holiday) {
-          count++;
-        }
-      }
-      return count;
-    }
-
-    // ---------- storage ----------
-    function loadSavedData() {
-      return JSON.parse(localStorage.getItem('workDays')) || {};
-    }
-
-    function saveData(data) {
-      localStorage.setItem('workDays', JSON.stringify(data));
-    }
-
-    function getYearMonthKey() {
-      return `${currentDate.getFullYear()}-${pad(currentDate.getMonth() + 1)}`;
-    }
-
-    // Notes are stored separately for each view (calendar month vs payment cycle)
-    function getNoteKey() {
-      return viewMode === 'cycle' ? `notes-cycle-${getYearMonthKey()}` : `notes-${getYearMonthKey()}`;
-    }
-
-    function getSummaryKey() {
-      return viewMode === 'cycle' ? `summary-cycle-${getYearMonthKey()}` : `summary-${getYearMonthKey()}`;
-    }
-
-    function loadMonthlyNote() {
-      monthlyNoteEl.value = localStorage.getItem(getNoteKey()) || "";
-    }
-
-    function saveMonthlyNote() {
-      localStorage.setItem(getNoteKey(), monthlyNoteEl.value);
-    }
-
-    // ---------- view controls ----------
-    function setViewMode(mode) {
-      viewMode = mode;
-      localStorage.setItem('viewMode', mode);
-      renderCalendar();
-    }
-
-    function changeMonth(offset) {
-      currentDate.setMonth(currentDate.getMonth() + offset);
-      renderCalendar();
-    }
-
-    function resetProgress() {
-      if (confirm("Are you sure you want to reset ALL data? This cannot be undone.")) {
-        localStorage.removeItem('workDays');
-        localStorage.removeItem(`notes-${getYearMonthKey()}`);
-        localStorage.removeItem(`notes-cycle-${getYearMonthKey()}`);
-        Object.keys(localStorage).forEach(key => {
-          if (key.startsWith('summary-')) {
-            localStorage.removeItem(key);
-          }
-        });
-        renderCalendar();
-      }
-    }
-
-    // ---------- totals ----------
-    function updateTotals(data) {
-      let lifetimeCount = 0;
-      for (const dateStr in data) {
-        const entry = data[dateStr];
-        if (entry.completed && !entry.holiday) lifetimeCount++;
-      }
-
-      const cycleRange = getRange('cycle');
-      const calRange = getRange('calendar');
-      const cycleCount = countWorked(data, cycleRange);
-      const calCount = countWorked(data, calRange);
-
-      cycleTotalEl.textContent =
-        `💰 Payment Cycle (${fmtShort(cycleRange.start)} – ${fmtShort(cycleRange.end)}): ${money(cycleCount * PER_DAY_EARNING)}  [${cycleCount} days]`;
-      monthTotalEl.textContent =
-        `📆 Calendar Month (${currentDate.toLocaleString('default', { month: 'long' })} ${currentDate.getFullYear()}): ${money(calCount * PER_DAY_EARNING)}  [${calCount} days]`;
-      lifetimeTotalEl.textContent = `💼 Lifetime: ${money(lifetimeCount * PER_DAY_EARNING)}`;
-
-      cycleTotalEl.classList.toggle('active-line', viewMode === 'cycle');
-      monthTotalEl.classList.toggle('active-line', viewMode === 'calendar');
-    }
-
-    // ---------- summary ----------
-    function updateMonthlySummary(data) {
-      const range = getRange(viewMode);
-      const days = listDays(range);
-      let worked = 0, holidays = 0, sundays = 0;
-      const holidayDetails = [];
-
-      days.forEach(date => {
-        const entry = data[toKey(date)] || {};
-        if (date.getDay() === 0) sundays++;
-        const dayLabel = `${date.getDate()} ${date.toLocaleDateString(undefined, { month: 'short' })} ${date.toLocaleDateString(undefined, { weekday: 'short' })}`;
-        if (entry.holiday) {
-          holidays++;
-          holidayDetails.push(`${dayLabel}: ${entry.holidayReason ? entry.holidayReason : '(No reason given)'}`);
-        }
-        if (entry.completed && !entry.holiday) worked++;
-      });
-
-      const totalWorkingDays = 26;
-      const amount = worked * PER_DAY_EARNING;
-      const title = viewMode === 'cycle'
-        ? `Payment Cycle: ${fmtShort(range.start)} – ${fmtShort(range.end)}`
-        : `Month: ${currentDate.toLocaleString('default', { month: 'long' })} ${currentDate.getFullYear()}`;
-
-      const summaryText = `
-${title}
-----------------------------------
-✔ Work Days Completed: ${worked}
-📅 Total Sundays: ${sundays}
-🏖 Holidays (Unpaid): ${holidays}
-📊 Work Days: (${worked}/${totalWorkingDays})
-    ${holidayDetails.length > 0 ? '\nHoliday Details:\n- ' + holidayDetails.join('\n- ') : ''}
-💰 Earnings: ${money(amount)}
-----------------------------------
-Note: Payment comes between 7th - 10th.
-`.trim();
-
-      document.getElementById('monthly-summary').value = summaryText;
-      document.getElementById('summary-title').textContent =
-        viewMode === 'cycle' ? '📊 Payment Cycle Summary' : '📊 Monthly Summary';
-
-      localStorage.setItem(getSummaryKey(), summaryText);
-    }
-
-    // ---------- render ----------
-    function renderCalendar() {
-      const savedData = loadSavedData();
-      const range = getRange(viewMode);
-      const days = listDays(range);
-
-      // Toggle button state
-      document.getElementById('btn-cycle').classList.toggle('active', viewMode === 'cycle');
-      document.getElementById('btn-calendar').classList.toggle('active', viewMode === 'calendar');
-
-      // Header
-      const monthName = `${currentDate.toLocaleString('default', { month: 'long' })} ${currentDate.getFullYear()}`;
-      if (viewMode === 'cycle') {
-        monthYearDisplay.innerHTML = `${monthName} Cycle<span id="range-sub">${fmtShort(range.start)} – ${fmtShort(range.end)}</span>`;
-      } else {
-        monthYearDisplay.innerHTML = `${monthName}<span id="range-sub">${fmtShort(range.start)} – ${fmtShort(range.end)}</span>`;
-      }
-
-      dateList.innerHTML = '';
-
-      days.forEach(dateObj => {
-        const dateKey = toKey(dateObj);
-        const savedEntry = savedData[dateKey] || { completed: false, holiday: false, holidayReason: "" };
-        const isHoliday = savedEntry.holiday;
-
-        const card = document.createElement('div');
-        card.className = 'date-card';
-        if (savedEntry.completed && !isHoliday) card.classList.add('done');
-        if (dateObj.getDay() === 0) card.classList.add('sunday');
-        if (dateKey === toKey(new Date())) card.classList.add('today');
-        if (isHoliday) card.classList.add('disabled');
-
-        const header = document.createElement('div');
-        header.className = 'row-header';
-
-        const label = document.createElement('span');
-        label.textContent = dateObj.toDateString();
-
-        const checkbox = document.createElement('input');
-        checkbox.type = 'checkbox';
-        checkbox.className = 'checkbox';
-        checkbox.checked = savedEntry.completed;
-        checkbox.disabled = isHoliday;
-        checkbox.title = isHoliday ? "Holiday - Unpaid (cannot check)" : "Mark as completed workday";
-
-        checkbox.addEventListener('change', () => {
-          savedEntry.completed = checkbox.checked;
-          savedData[dateKey] = savedEntry;
-          card.classList.toggle('done', checkbox.checked);
-          saveData(savedData);
-          updateTotals(savedData);
-          updateMonthlySummary(savedData);
-        });
-
-        header.appendChild(label);
-        header.appendChild(checkbox);
-        card.appendChild(header);
-
-        if (isHoliday) {
-          const badge = document.createElement('div');
-          badge.className = 'holiday-badge';
-          badge.title = "Click to remove holiday";
-          badge.textContent = '🏖 Holiday';
-          badge.style.whiteSpace = "normal";
-
-          if (savedEntry.holidayReason && savedEntry.holidayReason.trim() !== "") {
-            const reasonEl = document.createElement('div');
-            reasonEl.style.fontSize = "11px";
-            reasonEl.style.color = "#663300";
-            reasonEl.style.marginTop = "5px";
-            reasonEl.textContent = savedEntry.holidayReason;
-            card.appendChild(reasonEl);
-          }
-
-          badge.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (confirm(`Remove holiday mark for ${dateObj.toDateString()}?`)) {
-              savedEntry.holiday = false;
-              savedEntry.holidayReason = "";
-              savedEntry.completed = false;
-              savedData[dateKey] = savedEntry;
-              saveData(savedData);
-              renderCalendar();
-            }
-          });
-
-          card.appendChild(badge);
-        }
-
-        // Right-click to toggle holiday + prompt for reason
-        card.addEventListener('contextmenu', (e) => {
-          e.preventDefault();
-
-          if (savedEntry.holiday) {
-            if (confirm(`Remove holiday mark for ${dateObj.toDateString()}?`)) {
-              savedEntry.holiday = false;
-              savedEntry.holidayReason = "";
-              savedEntry.completed = false;
-            }
-          } else {
-            const reason = prompt(`Mark ${dateObj.toDateString()} as holiday.\nPlease enter holiday reason (e.g. Diwali):`, "");
-            if (reason !== null) {
-              savedEntry.holiday = true;
-              savedEntry.holidayReason = reason.trim();
-              savedEntry.completed = false;
-            }
-          }
-          savedData[dateKey] = savedEntry;
-          saveData(savedData);
-          renderCalendar();
-        });
-
-        dateList.appendChild(card);
-      });
-
-      loadMonthlyNote();
-      updateTotals(savedData);
-      updateMonthlySummary(savedData);
-    }
-
-    monthlyNoteEl.addEventListener('input', saveMonthlyNote);
-
-    renderCalendar();
-  
-    window.setViewMode = setViewMode; window.changeMonth = changeMonth; window.resetProgress = resetProgress;
-})();
-</script>
-<script>
-(() => {
 const $ = id => document.getElementById(id);
 const SLOTS = [['10:00-11:00',600,660],['11:00-12:00',660,720],['12:00-1:00',720,780],['1:00-2:00',780,840],['2:00-3:00',840,900],
   ['3:00-4:00',900,960],['4:00-5:00',960,1020],['5:00-6:00',1020,1080],['6:00-7:00',1080,1140],['Overtime',1140,1440]];
@@ -608,11 +131,13 @@ function render() {
   const table = document.createElement('table'), head = table.insertRow();
   const cells = (tr, list, tag = 'td') => list.forEach(v => { const c = document.createElement(tag); c.textContent = v; tr.append(c); });
   cells(head, [...(team ? ['Name'] : []), 'Type', 'From', 'To', 'Duration', 'Note', ...(team ? [] : [''])], 'th');
-  const sum = {};
+  const sum = {}, breaks = {}, limit = Number($('limit').value);
+  rows.filter(e => e.type === 'Break').forEach(e => breaks[e.name] = (breaks[e.name] || 0) + mins(e.end) - mins(e.start));
   rows.forEach(e => {
     const tr = table.insertRow(), n = e.full ? 0 : mins(e.end) - mins(e.start);
     if (!e.full) sum[e.type] = (sum[e.type] || 0) + n;
     cells(tr, [...(team ? [e.name] : []), e.type, ...(e.full ? ['Full day', '', ''] : [ampm(e.start), ampm(e.end), dur(n)]), e.note || '']);
+    if (e.type === 'Break' && breaks[e.name] > limit) tr.className = 'over';
     if (team) return;
     const td = tr.insertCell(), button = (text, fn) => { const x = document.createElement('button'); x.textContent = text; x.onclick = fn; td.append(x); };
     if (!e.full) button('Edit', () => {
@@ -624,6 +149,12 @@ function render() {
   $('list').append(table);
   if (!team) {
     $('totals').textContent = Object.entries(sum).map(([k, n]) => k + ': ' + dur(n)).join('  |  ');
+    const mine = breaks[$('name').value] || 0;
+    if (mine > limit) {
+      const w = document.createElement('div'); w.className = 'over';
+      w.textContent = 'Break limit crossed by ' + dur(mine - limit);
+      $('totals').append(w);
+    }
   }
 }
 
@@ -740,13 +271,8 @@ $('exp').onclick = () => {
   download('hourly-' + from + '-to-' + to + '.xlsx', xlsx(out));
 };
 
-const isWorkKey = k => k === 'workDays' || k === 'viewMode' || /^(notes|summary)-/.test(k);
-$('backup').onclick = () => {
-  const work = {};
-  Object.keys(localStorage).filter(isWorkKey).forEach(k => work[k] = localStorage.getItem(k));
-  download('abhishek-tracker-backup-' + iso(new Date()) + '.json',
-    new Blob([JSON.stringify({ names, events, work })], { type: 'application/json' }));
-};
+$('backup').onclick = () => download('tracker-backup-' + iso(new Date()) + '.json',
+  new Blob([JSON.stringify({ names, events })], { type: 'application/json' }));
 $('restore').onclick = () => $('file').click();
 $('file').onchange = async () => {
   const f = $('file').files[0];
@@ -758,11 +284,11 @@ $('file').onchange = async () => {
     const ok = Array.isArray(data.names) && data.names.every(n => typeof n === 'string') && Array.isArray(data.events) &&
       data.events.every(e => typeof e.name === 'string' && /^\d{4}-\d\d-\d\d$/.test(e.date) && typeof e.type === 'string' && (e.full || (time.test(e.start) && time.test(e.end))));
     if (!ok) throw new Error();
-    if (!confirm('Restore this backup? Matching data will be replaced.')) return;
-    Object.entries(data.work || {}).filter(([k, v]) => isWorkKey(k) && typeof v === 'string').forEach(([k, v]) => localStorage.setItem(k, v));
-    write('htNames', data.names); write('htEvents', data.events); write('htRunning', {});
-    location.reload();
-  } catch (e) { alert('This is not a valid backup file'); }
+    if (!confirm('Replace all current entries with this backup?')) return;
+    names = data.names; events = data.events; running = {};
+    write('htNames', names); write('htEvents', events); write('htRunning', running);
+    fillNames(names[0]); resetForm(); say(''); render();
+  } catch (e) { say('This is not a valid backup file'); }
 };
 
 function setView(v) {
@@ -788,97 +314,7 @@ $('addName').onclick = () => {
   write('htLast', n); fillNames(n); say(''); resetForm(); render();
 };
 $('date').value = $('from').value = $('to').value = iso(new Date());
+$('limit').value = read('htLimit', 60);
+$('limit').oninput = () => { write('htLimit', Number($('limit').value)); render(); };
 fillNames(read('htLast', '')); render();
-})();
-</script>
-<script>
-const show = t => {
-  document.getElementById('pageWork').hidden = t !== 'work';
-  document.getElementById('pageHourly').hidden = t !== 'hourly';
-  document.getElementById('navWork').className = t === 'work' ? 'on' : '';
-  document.getElementById('navHourly').className = t === 'hourly' ? 'on' : '';
-  try { localStorage.setItem('htTab', t); } catch (e) {}
-};
-document.getElementById('navWork').onclick = () => show('work');
-document.getElementById('navHourly').onclick = () => show('hourly');
-let tab = 'work';
-try { tab = localStorage.getItem('htTab') || 'work'; } catch (e) {}
-show(tab);
-</script>
-<script>
-// Original sounds generated in the browser (no audio files needed)
-(() => {
-  const $ = id => document.getElementById(id);
-  const SCALE = [164.81, 185, 196, 220, 246.94, 277.18, 293.66, 329.63];
-  let ctx, ambTimer, ambOn = false, lastHover = 0, hovered = null, step = 0, player;
-  let on = true;
-  try { on = localStorage.getItem('htSound') !== 'off'; } catch (e) {}
-  const audio = () => { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); return ctx; };
-  function tone(freq, vol, len, type = 'sine', delay = 0) {
-    const c = audio(), t = c.currentTime + delay, o = c.createOscillator(), g = c.createGain();
-    o.type = type; o.frequency.value = freq;
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-    o.connect(g).connect(c.destination); o.start(t); o.stop(t + len + 0.05);
-  }
-  const TARGET = 'button, select, input, textarea, .date-card, .holiday-badge';
-  document.addEventListener('pointerover', e => {
-    const el = e.target.closest(TARGET);
-    if (el === hovered) return;
-    hovered = el;
-    if (!el || !on || e.pointerType !== 'mouse' || !ctx || Date.now() - lastHover < 70) return;
-    lastHover = Date.now();
-    tone(SCALE[Math.floor(Math.random() * SCALE.length)] * 6, 0.018, 0.25);
-  });
-  document.addEventListener('click', e => {
-    if (!on || !e.target.closest(TARGET)) return;
-    drum(0); tone(1318.5, 0.04, 0.5, 'triangle'); tone(1979, 0.02, 0.7, 'sine', 0.02);
-  });
-  function drum(delay) {
-    const c = audio(), t = c.currentTime + delay, o = c.createOscillator(), g = c.createGain();
-    o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.25);
-    g.gain.setValueAtTime(0.16, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
-    o.connect(g).connect(c.destination); o.start(t); o.stop(t + 0.4);
-  }
-  // bowed-string feel: filtered sawtooth with a slow swell
-  function bow(freq, vol, len, delay) {
-    const c = audio(), t = c.currentTime + delay, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain();
-    o.type = 'sawtooth'; o.frequency.value = freq; f.type = 'lowpass'; f.frequency.value = 900;
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + 0.18);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-    o.connect(f).connect(g).connect(c.destination); o.start(t); o.stop(t + len + 0.05);
-  }
-  function phrase() {
-    bow(82.41, 0.04, 6.4, 0); drum(0); drum(3.2);
-    for (let i = 0; i < 6; i++) {
-      step = Math.max(0, Math.min(SCALE.length - 1, step + Math.floor(Math.random() * 5) - 2));
-      bow(SCALE[step], 0.05, 1.1, i);
-    }
-  }
-  function label() { $('sfx').textContent = on ? '🔊 Sounds' : '🔇 Muted'; $('amb').textContent = ambOn ? '⏸ Ambience' : '🎵 Ambience'; }
-  function stopAmbience() { ambOn = false; clearInterval(ambTimer); }
-  $('sfx').onclick = () => { on = !on; try { localStorage.setItem('htSound', on ? 'on' : 'off'); } catch (e) {} label(); };
-  $('amb').onclick = () => {
-    if (ambOn) stopAmbience();
-    else { player?.pause(); ambOn = true; phrase(); ambTimer = setInterval(phrase, 6400); }
-    label();
-  };
-  $('song').onclick = () => {
-    if (player && !player.paused) { player.pause(); $('song').textContent = 'My music'; return; }
-    $('songFile').click();
-  };
-  $('songFile').onchange = () => {
-    const f = $('songFile').files[0];
-    if (!f) return;
-    stopAmbience(); label();
-    player?.pause();
-    player = new Audio(URL.createObjectURL(f)); player.loop = true; player.volume = 0.4; player.play();
-    $('song').textContent = '⏸ Stop music';
-    $('songFile').value = '';
-  };
-  label();
-})();
-</script>
-</body></html>
+</script></body></html>
